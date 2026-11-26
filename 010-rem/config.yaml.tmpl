@@ -14,11 +14,10 @@ discord:
 
 mistral:
   chat:
-    model: "zai-glm-5-3"
+    model: "mistral-large-4"
     api_key: "${REM_MISTRAL_API_KEY}"
     base_url: "https://api.mistral.ai"
-    extra_body:
-      reasoning_effort: "medium"
+    thinking: "low"
   vision:
     enabled: true
     model: "mistral-small-latest"
@@ -46,6 +45,9 @@ scheduler:
 system:
   default_timezone: "Asia/Taipei"
 
+skills:
+  enabled: true
+  
 mcp_servers:
   - name: "shell"
     transport: "stdio"
