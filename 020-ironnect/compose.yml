@@ -4,19 +4,17 @@ services:
     image: ghcr.io/ai-tech-tw/ironnect:main
     environment:
       TZ: "Asia/Taipei"
-      SCRIPT_NAME: "/recv/openai"
     networks:
       - nymph-stack
-    volumes:
-      - "./config.local.py:/workplace/config.local.py:ro"
-      - "./models:/workplace/models:rw"
     labels:
       - "traefik.enable=true"
       - "traefik.group=nymph-stack"
       - "traefik.http.routers.ironnect.rule=PathPrefix(`/recv/openai`)"
       - "traefik.http.services.ironnect.loadbalancer.server.port=8000"
-      - "traefik.http.services.ironnect.loadbalancer.healthcheck.path=/recv/openai/"
+      - "traefik.http.services.ironnect.loadbalancer.healthcheck.path=/"
       - "traefik.http.services.ironnect.loadbalancer.healthcheck.interval=30s"
+      - "traefik.http.routers.ironnect.middlewares=ironnect-strip-prefix"
+      - "traefik.http.middlewares.ironnect-strip-prefix.stripprefix.prefixes=/recv/openai"
     restart: unless-stopped
 
 networks:
